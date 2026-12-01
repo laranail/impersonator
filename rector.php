@@ -7,7 +7,6 @@ use Rector\Set\ValueObject\LevelSetList;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Instanceof_\Rector\Ternary\FlipNegatedTernaryInstanceofRector;
 use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 
@@ -30,11 +29,17 @@ return RectorConfig::configure()
     )
     ->withSkip([
         // Rewrites `$endedAt === null` into `! $endedAt instanceof DateTimeImmutable`.
-        // Equivalent, and markedly harder to read on the nullable timestamps that
-        // carry this package's whole lifecycle state.
-        FlipTypeControlToUseExclusiveTypeRector::class,
-        // The same rewrite under its rector 2.8 name, and the ternary form that follows from it.
-        // The old name stays above for the rector 2.5-2.7 releases `^2.5.8` still allows.
+        // Equivalent, and markedly harder to read on the nullable timestamps that carry this
+        // package's whole lifecycle state. The ternary form that follows from it goes with it.
+        //
+        // This rule was `CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector`
+        // before rector 2.8 renamed it, and both names were listed here so the skip held across
+        // the whole allowed range. Rector 2.9 deleted the old name, and a `withSkip()` entry
+        // naming a class that does not exist makes Rector refuse the run, so only one name can
+        // be carried now. Measured against each release: 2.7.0 has the old name only, 2.8.0 has
+        // both, 2.9.2 has the new one only -- which is why `composer.json` floors
+        // `rector/rector` at `^2.8`. Below that floor this entry would name nothing and the
+        // Rector job would refuse to start.
         ExplicitNullableObjectInstanceRector::class,
         FlipNegatedTernaryInstanceofRector::class,
 
