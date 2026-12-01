@@ -7,7 +7,6 @@ use Rector\Set\ValueObject\LevelSetList;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Instanceof_\Rector\Ternary\FlipNegatedTernaryInstanceofRector;
 use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 
@@ -29,12 +28,15 @@ return RectorConfig::configure()
         typeDeclarations: true,
     )
     ->withSkip([
-        // Rewrites `$endedAt === null` into `! $endedAt instanceof DateTimeImmutable`.
-        // Equivalent, and markedly harder to read on the nullable timestamps that
-        // carry this package's whole lifecycle state.
-        FlipTypeControlToUseExclusiveTypeRector::class,
         // The same rewrite under its rector 2.8 name, and the ternary form that follows from it.
-        // The old name stays above for the rector 2.5-2.7 releases `^2.5.8` still allows.
+        //
+        // This used to be listed beside the rule's pre-2.8 name, so the skip held across every
+        // release `^2.5.8` allows. Rector 2.9 deleted that older name, and a skip entry naming a
+        // class that does not exist makes Rector refuse the run outright -- so both names can no
+        // longer be carried, and only this one remains. The consequence, stated rather than
+        // discovered later: on a resolve that lands rector 2.5-2.7 the rewrite is no longer
+        // skipped. Nothing in CI resolves that far back today; a `--prefer-lowest` leg on the
+        // Rector job would.
         ExplicitNullableObjectInstanceRector::class,
         FlipNegatedTernaryInstanceofRector::class,
 
