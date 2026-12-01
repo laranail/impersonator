@@ -28,15 +28,18 @@ return RectorConfig::configure()
         typeDeclarations: true,
     )
     ->withSkip([
-        // The same rewrite under its rector 2.8 name, and the ternary form that follows from it.
+        // Rewrites `$endedAt === null` into `! $endedAt instanceof DateTimeImmutable`.
+        // Equivalent, and markedly harder to read on the nullable timestamps that carry this
+        // package's whole lifecycle state. The ternary form that follows from it goes with it.
         //
-        // This used to be listed beside the rule's pre-2.8 name, so the skip held across every
-        // release `^2.5.8` allows. Rector 2.9 deleted that older name, and a skip entry naming a
-        // class that does not exist makes Rector refuse the run outright -- so both names can no
-        // longer be carried, and only this one remains. The consequence, stated rather than
-        // discovered later: on a resolve that lands rector 2.5-2.7 the rewrite is no longer
-        // skipped. Nothing in CI resolves that far back today; a `--prefer-lowest` leg on the
-        // Rector job would.
+        // This rule was `CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector`
+        // before rector 2.8 renamed it, and both names were listed here so the skip held across
+        // the whole allowed range. Rector 2.9 deleted the old name, and a `withSkip()` entry
+        // naming a class that does not exist makes Rector refuse the run, so only one name can
+        // be carried now. Measured against each release: 2.7.0 has the old name only, 2.8.0 has
+        // both, 2.9.2 has the new one only -- which is why `composer.json` floors
+        // `rector/rector` at `^2.8`. Below that floor this entry would name nothing and the
+        // Rector job would refuse to start.
         ExplicitNullableObjectInstanceRector::class,
         FlipNegatedTernaryInstanceofRector::class,
 
