@@ -74,6 +74,8 @@ removed no earlier than the next minor after 0.1.
 
 ### Fixed
 
+- The README sent vulnerability reports to `opensource@simtabi.com`, the community inbox. It now names
+  `security@simtabi.com`, the dedicated disclosure address.
 - `<x-laranail-impersonator::banner />`, named in the provider's own docblock, did not resolve
   ("Unable to locate a class or view"), and `::leave-button` and `::badge` were worse: with no
   `LeaveButton` or `Badge` class, Blade fell back to rendering `components/leave-button.blade.php`
