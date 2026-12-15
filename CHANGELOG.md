@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
 ### Changed -- `laravel/framework` floor raised to 13.46
 
 - `laravel/framework` now requires `^13.46`. Releases from 13.0.0 to 13.45.x are named by security
@@ -991,4 +993,5 @@ translation namespaces and Blade prefix were already vendor-scoped.
   as two reviewable pull requests rather than nine.
 
 [0.1.0]: https://github.com/laranail/impersonator/releases/tag/v0.1.0
-[Unreleased]: https://github.com/laranail/impersonator/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/laranail/impersonator/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/laranail/impersonator/compare/v0.1.0...v0.2.0
