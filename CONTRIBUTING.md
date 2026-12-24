@@ -83,4 +83,4 @@ escalation, not a custom mode.
 ## Security
 
 Do not open a public issue for a vulnerability. See [SECURITY.md](SECURITY.md) —
-report privately to `opensource@simtabi.com`.
+report privately to `security@simtabi.com`.

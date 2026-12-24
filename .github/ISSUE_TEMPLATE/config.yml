@@ -9,4 +9,4 @@ contact_links:
     about: laranail::impersonator.doctor reports the configuration problems that produce no error.
   - name: Security vulnerability
     url: https://github.com/laranail/impersonator/security/policy
-    about: Do not open a public issue. Report privately to opensource@simtabi.com.
+    about: Do not open a public issue. Report privately to security@simtabi.com.

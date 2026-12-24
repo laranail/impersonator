@@ -335,7 +335,7 @@ is a filter, not a guarantee, which is precisely why it is off.
 
 ## Reporting a vulnerability
 
-Do not open a public issue. Email `opensource@simtabi.com` — see
+Do not open a public issue. Email `security@simtabi.com` — see
 [SECURITY.md](../SECURITY.md).
 
 ---
